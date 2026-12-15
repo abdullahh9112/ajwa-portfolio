@@ -2,7 +2,7 @@ import { useState } from 'react';
 import useReveal from './useReveal.js';
 import { interests } from '../data/content.js';
 
-const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
+const ENDPOINT = '/api/contact';
 const empty = { name: '', email: '', interest: '', message: '' };
 
 export default function Contact() {
@@ -27,17 +27,12 @@ export default function Contact() {
     if (Object.keys(er).length) return;
     setStatus('sending');
     try {
-      if (ENDPOINT) {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name: v.name, email: v.email, interest: v.interest, message: v.message }),
-        });
-        if (!res.ok) throw new Error('bad response');
-      } else {
-        console.warn('VITE_FORM_ENDPOINT is not set — simulating a successful send.');
-        await new Promise((r) => setTimeout(r, 800));
-      }
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: v.name, email: v.email, interest: v.interest, message: v.message }),
+      });
+      if (!res.ok) throw new Error('bad response');
       setStatus('sent');
     } catch {
       setStatus('error');
