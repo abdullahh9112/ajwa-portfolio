@@ -1,0 +1,28 @@
+:root {
+  --cream: #F1F4E4;
+  --cream-card: #FBFCF5;
+  --sage-100: #E2E9CF;
+  --sage-150: #DCE5C6;
+  --sage-200: #C9D6AE;
+  --sage-300: #B9CC8E;
+  --sage-400: #9DB57F;
+  --sage-500: #7FA35E;
+  --sage-600: #6E9150;
+  --leaf: #5C8A3A;
+  --green-700: #4E6E35;
+  --green-800: #3F5A2A;
+  --forest: #2A3D1C;
+  --ink: #24331A;
+  --muted: #4A5A3C;
+  --muted-2: #5B6B4C;
+  --on-dark-muted: #D5DFC0;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  --r-pill: 999px;
+  --r-card: 28px;
+  --r-panel: 48px;
+  --r-arch: 240px 240px 32px 32px;
+  --shadow-soft: 0 30px 60px -20px rgba(42, 61, 28, .35);
+}
